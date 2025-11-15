@@ -1,0 +1,14 @@
+{
+  "user": {
+    "orders": [
+      {"id": 101, "item": "Pen"},
+      {"id": 102, "item": "Book"}
+    ],
+    "profile": {
+      "address": {
+        "city": "Pune",
+        "zip": 411001
+      }
+    }
+  }
+}

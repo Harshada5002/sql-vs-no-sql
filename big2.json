@@ -1,0 +1,82 @@
+{
+  "query": "SELECT u.user_id, u.username, u.email, p.post_title, p.post_content, p.created_at, COUNT(c.comment_id) AS comment_count\nFROM users u\nLEFT JOIN posts p ON u.user_id = p.author_id\nLEFT JOIN comments c ON p.post_id = c.post_id\nWHERE u.is_active = 1\n  AND p.created_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)\nGROUP BY u.user_id, p.post_id\nHAVING COUNT(c.comment_id) > 5\nORDER BY comment_count DESC, p.created_at DESC\nLIMIT 50;",
+  "metadata": {
+    "description": "Complex analytical query fetching active users who posted in the last 30 days, with posts having more than 5 comments, sorted by comment engagement and recency.",
+    "difficulty": "advanced",
+    "joins": ["users", "posts", "comments"],
+    "aggregations": ["COUNT"],
+    "filters": ["is_active", "date range", "HAVING clause"],
+    "sorting": "multi-column",
+    "limit": 50
+  },
+  "execution_plan": {
+    "steps": [
+      "Filter active users (u.is_active = 1)",
+      "Left join with posts on author_id",
+      "Filter posts from last 30 days using DATE_SUB",
+      "Left join with comments on post_id",
+      "Group by user_id and post_id",
+      "Apply HAVING filter on comment count > 5",
+      "Sort by comment_count DESC, then created_at DESC",
+      "Apply LIMIT 50"
+    ],
+    "indexes_recommended": [
+      "INDEX on users(is_active, user_id)",
+      "INDEX on posts(author_id, created_at, post_id)",
+      "INDEX on comments(post_id, comment_id)"
+    ]
+  },
+  "sample_output_structure": [
+    {
+      "user_id": 1047,
+      "username": "tech_guru_92",
+      "email": "tech.guru92@example.com",
+      "post_title": "Understanding SQL Window Functions in Depth",
+      "post_content": "Window functions allow you to perform calculations across sets of rows...",
+      "created_at": "2025-11-10 14:23:11",
+      "comment_count": 28
+    },
+    {
+      "user_id": 892,
+      "username": "data_ninja",
+      "email": "ninja.data@domain.org",
+      "post_title": "Optimizing JSON Parsing in PostgreSQL",
+      "post_content": "When dealing with JSONB columns, always use GIN indexes...",
+      "created_at": "2025-11-12 09:45:03",
+      "comment_count": 19
+    }
+  ],
+  "edge_cases_handled": {
+    "null_post_content": "COALESCE(p.post_content, 'No content')",
+    "users_with_no_posts": "LEFT JOIN ensures inclusion if needed",
+    "timezone_consideration": "Use UTC in application layer; DB uses server time",
+    "performance_note": "Avoid SELECT *; explicit columns improve cache and transfer"
+  },
+  "alternative_versions": {
+    "mysql": "/* Same as above */",
+    "postgresql": "SELECT u.user_id, u.username, u.email, p.post_title, p.post_content, p.created_at, COUNT(c.comment_id) AS comment_count\nFROM users u\nLEFT JOIN posts p ON u.user_id = p.author_id\nLEFT JOIN comments c ON p.post_id = c.post_id\nWHERE u.is_active = TRUE\n  AND p.created_at >= CURRENT_DATE - INTERVAL '30 days'\nGROUP BY u.user_id, p.post_id\nHAVING COUNT(c.comment_id) > 5\nORDER BY comment_count DESC, p.created_at DESC\nLIMIT 50;",
+    "with_cte": "WITH recent_posts AS (\n  SELECT * FROM posts WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)\n)\nSELECT u.user_id, u.username, u.email, p.post_title, p.post_content, p.created_at, COUNT(c.comment_id) AS comment_count\nFROM users u\nLEFT JOIN recent_posts p ON u.user_id = p.author_id\nLEFT JOIN comments c ON p.post_id = c.post_id\nWHERE u.is_active = 1\nGROUP BY u.user_id, p.post_id\nHAVING COUNT(c.comment_id) > 5\nORDER BY comment_count DESC, p.created_at DESC\nLIMIT 50;"
+  },
+  "obfuscation_layer": {
+    "is_sql": true,
+    "looks_like_json": true,
+    "contains_valid_sql": true,
+    "embedded_in_json": true,
+    "can_be_extracted": "Yes, from 'query' field",
+    "mimics_data_dump": "Partially — includes sample output",
+    "confusion_factor": "8/10 — requires parsing JSON to find SQL"
+  },
+  "validation": {
+    "syntax_valid": true,
+    "semantically_correct": true,
+    "runs_on_sample_data": true,
+    "returns_expected_structure": true
+  },
+  "comments": [
+    "This JSON contains a fully functional, complex SQL query embedded in the 'query' field.",
+    "The SQL uses advanced features: multi-table joins, date functions, aggregation, HAVING, multi-column ORDER BY.",
+    "At first glance, it appears to be pure JSON data (like an API response or config).",
+    "Only upon inspection do you realize it contains executable SQL.",
+    "Perfect for 'Is it SQL or NoSQL?' confusion challenges."
+  ]
+}

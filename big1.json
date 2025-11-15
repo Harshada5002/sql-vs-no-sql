@@ -1,0 +1,130 @@
+{
+  "_id": "org_987654",
+  "organization": "TechNova Solutions Pvt Ltd",
+  "founded": "2015-03-12",
+  "hq": {
+    "address": "Plot 42, Tech Park, Bangalore, Karnataka, India",
+    "coordinates": [12.9716, 77.5946],
+    "contact": {
+      "phone": "+91-80-1234-5678",
+      "email": "contact@technova.in"
+    }
+  },
+  "departments": [
+    {
+      "dept_id": "ENG",
+      "name": "Engineering",
+      "head": "Dr. Priya Sharma",
+      "budget_annual": 45000000,
+      "teams": [
+        {
+          "team_id": "ENG-FE",
+          "name": "Frontend",
+          "members": [
+            { "emp_id": 1001, "name": "Amit Kumar", "role": "Senior UI Engineer", "salary": 1800000, "skills": ["React", "TypeScript", "Figma"], "joined": "2020-06-15" },
+            { "emp_id": 1002, "name": "Sneha Patel", "role": "UI/UX Designer", "salary": 1400000, "skills": ["Figma", "Adobe XD", "HTML/CSS"], "joined": "2021-09-10" }
+          ],
+          "projects": [
+            {
+              "project_code": "PHOENIX",
+              "name": "Customer Portal v3",
+              "status": "active",
+              "timeline": { "start": "2025-01-10", "end": "2025-12-20" },
+              "tech_stack": ["React 18", "Node.js", "PostgreSQL", "AWS"],
+              "milestones": [
+                { "id": "M1", "name": "Design Freeze", "due": "2025-02-28", "completed": true },
+                { "id": "M2", "name": "API Integration", "due": "2025-05-15", "completed": false }
+              ]
+            }
+          ]
+        },
+        {
+          "team_id": "ENG-BE",
+          "name": "Backend",
+          "members": [
+            { "emp_id": 1003, "name": "Rahul Verma", "role": "Lead Backend Engineer", "salary": 2200000, "skills": ["Go", "Kubernetes", "MongoDB"], "joined": "2019-11-01" },
+            { "emp_id": 1004, "name": "Anjali Mehta", "role": "DevOps Engineer", "salary": 1900000, "skills": ["Docker", "CI/CD", "Terraform"], "joined": "2022-03-20" }
+          ],
+          "projects": [
+            {
+              "project_code": "DRAGON",
+              "name": "Payment Gateway",
+              "status": "in-review",
+              "timeline": { "start": "2024-08-01", "end": null },
+              "tech_stack": ["Go", "gRPC", "Redis", "Kafka"],
+              "milestones": [
+                { "id": "M1", "name": "PCI Compliance", "due": "2024-11-30", "completed": true },
+                { "id": "M2", "name": "Load Testing", "due": "2025-01-10", "completed": false },
+                { "id": "M3", "name": "Go Live", "due": null, "completed": false }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dept_id": "HR",
+      "name": "Human Resources",
+      "head": "Meera Iyer",
+      "budget_annual": 12000000,
+      "teams": [
+        {
+          "team_id": "HR-RC",
+          "name": "Recruitment",
+          "members": [
+            { "emp_id": 2001, "name": "Vikram Singh", "role": "Talent Acquisition Lead", "salary": 1600000, "skills": ["LinkedIn", "ATS", "Interviewing"], "joined": "2018-07-01" }
+          ],
+          "open_positions": [
+            { "position_id": "POS-001", "title": "Data Scientist", "location": "Bangalore", "type": "Full-time", "salary_range": [2000000, 3500000], "posted": "2025-10-20", "applications": 47 },
+            { "position_id": "POS-002", "title": "Product Manager", "location": "Remote", "type": "Full-time", "salary_range": [1800000, 3000000], "posted": "2025-11-01", "applications": 23 }
+          ]
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "sku": "TN-APP-001",
+      "name": "NovaFlow Analytics",
+      "category": "SaaS",
+      "pricing": { "monthly": 4999, "annual": 49990 },
+      "features": ["Real-time Dashboards", "AI Predictions", "Export API"],
+      "customer_count": 312,
+      "reviews": [
+        { "rating": 5, "comment": "Best analytics tool we've used!", "user": "Acme Corp", "date": "2025-06-10" },
+        { "rating": 4, "comment": "Great, but needs better mobile UI.", "user": "Beta Ltd", "date": "2025-08-22" }
+      ]
+    },
+    {
+      "sku": "TN-IOT-002",
+      "name": "SmartSense IoT Hub",
+      "category": "Hardware + Cloud",
+      "pricing": { "unit": 25000, "subscription": 999 },
+      "features": ["Edge AI", "LTE-M", "Firmware OTA"],
+      "customer_count": 89,
+      "reviews": []
+    }
+  ],
+  "audit_log": [
+    {
+      "event_id": "AUD-2025-0001",
+      "timestamp": "2025-11-15T20:30:15Z",
+      "action": "employee_salary_update",
+      "performed_by": "admin_hr_001",
+      "details": { "emp_id": 1001, "old_salary": 1750000, "new_salary": 1800000, "reason": "Annual Increment" }
+    },
+    {
+      "event_id": "AUD-2025-0002",
+      "timestamp": "2025-11-16T01:20:40Z",
+      "action": "project_milestone_update",
+      "performed_by": "pm_eng_003",
+      "details": { "project_code": "PHOENIX", "milestone_id": "M1", "status": "completed" }
+    }
+  ],
+  "metadata": {
+    "last_updated": "2025-11-16T01:51:00+05:30",
+    "version": "2.1.4",
+    "schema": "mixed-relational-document-v1",
+    "tags": ["hybrid", "test-data", "ambiguous-structure"]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "event456",
+  "title": "Tech Conference",
+  "date": "2025-11-20",
+  "attendees": [
+    {
+      "name": "Bob Brown",
+      "role": "Speaker"
+    },
+    {
+      "name": "Carol Davis",
+      "role": "Attendee"
+    }
+  ],
+  "location": {
+    "city": "New York",
+    "venue": "Convention Center"
+  }
+}
+
+
